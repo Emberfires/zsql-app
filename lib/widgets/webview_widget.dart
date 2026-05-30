@@ -37,6 +37,7 @@ class ReusableWebView extends StatefulWidget {
 class _ReusableWebViewState extends State<ReusableWebView> {
   late final WebViewController _controller;
   bool _isLoading = true;
+  bool _isLocalAssetHtml = false;
   String _currentUrl = '';
 
   @override
@@ -45,6 +46,7 @@ class _ReusableWebViewState extends State<ReusableWebView> {
     _currentUrl = widget.url;
     _controller = WebViewController()
       ..setJavaScriptMode(widget.javaScriptMode)
+      ..setBackgroundColor(Colors.white)
       ..setNavigationDelegate(
         widget.navigationDelegate ??
             NavigationDelegate(
@@ -70,6 +72,11 @@ class _ReusableWebViewState extends State<ReusableWebView> {
                     _isLoading = false;
                   });
                 }
+                // 处理缓存错误，尝试重新加载
+                if (error.errorCode == -400 || // ERR_CACHE_MISS
+                    error.errorCode == -1) {   // ERROR_UNKNOWN
+                  _controller.reload();
+                }
               },
               onNavigationRequest: (NavigationRequest request) {
                 setState(() {
@@ -78,8 +85,36 @@ class _ReusableWebViewState extends State<ReusableWebView> {
                 return NavigationDecision.navigate;
               },
             ),
-      )
-      ..loadRequest(Uri.parse(widget.url));
+      );
+    _loadUrl();
+  }
+
+  Future<void> _loadUrl() async {
+    _isLocalAssetHtml = widget.url.startsWith('file://') && widget.url.endsWith('.html');
+    try {
+      if (_isLocalAssetHtml) {
+        final String assetPath = widget.url.replaceFirst('file:///android_asset/flutter_assets/', '');
+        final String htmlContent = await rootBundle.loadString(assetPath);
+        await _controller.loadHtmlString(htmlContent, baseUrl: 'about:blank');
+      } else {
+        await _controller.loadRequest(Uri.parse(widget.url));
+      }
+    } catch (e) {
+      await Future.delayed(const Duration(milliseconds: 500));
+      if (mounted) {
+        if (_isLocalAssetHtml) {
+          try {
+            final String assetPath = widget.url.replaceFirst('file:///android_asset/flutter_assets/', '');
+            final String htmlContent = await rootBundle.loadString(assetPath);
+            await _controller.loadHtmlString(htmlContent, baseUrl: 'about:blank');
+          } catch (_) {
+            await _controller.loadRequest(Uri.parse(widget.url));
+          }
+        } else {
+          await _controller.loadRequest(Uri.parse(widget.url));
+        }
+      }
+    }
   }
 
   WebViewController get controller => _controller;
@@ -95,6 +130,7 @@ class _ReusableWebViewState extends State<ReusableWebView> {
 
   void _showMoreMenu() {
     final domain = _getDomain(_currentUrl);
+    final providerText = _isLocalAssetHtml ? '智拾清澜App' : domain;
 
     showModalBottomSheet(
       context: context,
@@ -124,7 +160,7 @@ class _ReusableWebViewState extends State<ReusableWebView> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                   child: Text(
-                    '此页面由 $domain 提供',
+                    '此页面由 $providerText 提供',
                     style: const TextStyle(
                       fontSize: 14,
                       color: Colors.grey,
@@ -171,77 +207,79 @@ class _ReusableWebViewState extends State<ReusableWebView> {
                         ),
                       ),
                       // 复制链接
-                      InkWell(
-                        onTap: () async {
-                          Navigator.pop(context);
-                          await Clipboard.setData(ClipboardData(text: _currentUrl));
-                          if (context.mounted) {
-                            TDToast.showText('链接已复制', context: context);
-                          }
-                        },
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              width: 48,
-                              height: 48,
-                              decoration: BoxDecoration(
-                                color: Colors.grey.shade100,
-                                borderRadius: BorderRadius.circular(12),
+                      if (!_isLocalAssetHtml)
+                        InkWell(
+                          onTap: () async {
+                            Navigator.pop(context);
+                            await Clipboard.setData(ClipboardData(text: _currentUrl));
+                            if (context.mounted) {
+                              TDToast.showText('链接已复制', context: context);
+                            }
+                          },
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                width: 48,
+                                height: 48,
+                                decoration: BoxDecoration(
+                                  color: Colors.grey.shade100,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: const Icon(
+                                  Icons.link,
+                                  size: 24,
+                                  color: Colors.black87,
+                                ),
                               ),
-                              child: const Icon(
-                                Icons.link,
-                                size: 24,
-                                color: Colors.black87,
+                              const SizedBox(height: 8),
+                              const Text(
+                                '复制链接',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.black87,
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 8),
-                            const Text(
-                              '复制链接',
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Colors.black87,
-                              ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
                       // 浏览器打开
-                      InkWell(
-                        onTap: () async {
-                          Navigator.pop(context);
-                          final uri = Uri.parse(_currentUrl);
-                          if (await canLaunchUrl(uri)) {
-                            await launchUrl(uri, mode: LaunchMode.externalApplication);
-                          }
-                        },
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              width: 48,
-                              height: 48,
-                              decoration: BoxDecoration(
-                                color: Colors.grey.shade100,
-                                borderRadius: BorderRadius.circular(12),
+                      if (!_isLocalAssetHtml)
+                        InkWell(
+                          onTap: () async {
+                            Navigator.pop(context);
+                            final uri = Uri.parse(_currentUrl);
+                            if (await canLaunchUrl(uri)) {
+                              await launchUrl(uri, mode: LaunchMode.externalApplication);
+                            }
+                          },
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                width: 48,
+                                height: 48,
+                                decoration: BoxDecoration(
+                                  color: Colors.grey.shade100,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: const Icon(
+                                  Icons.open_in_browser,
+                                  size: 24,
+                                  color: Colors.black87,
+                                ),
                               ),
-                              child: const Icon(
-                                Icons.open_in_browser,
-                                size: 24,
-                                color: Colors.black87,
+                              const SizedBox(height: 8),
+                              const Text(
+                                '浏览器打开',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.black87,
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 8),
-                            const Text(
-                              '浏览器打开',
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Colors.black87,
-                              ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
                     ],
                   ),
                 ),

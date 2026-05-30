@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:tdesign_flutter/tdesign_flutter.dart';
 import 'service_price_list_screen.dart';
+import 'booking_form_screen.dart';
+import 'customer_service_screen.dart';
 
 class ServiceScreen extends StatelessWidget {
   const ServiceScreen({super.key});
@@ -11,6 +13,7 @@ class ServiceScreen extends StatelessWidget {
       appBar: TDNavBar(
         title: '服务',
         centerTitle: true,
+        useDefaultBack: false,
       ),
       body: SafeArea(
         child: ListView(
@@ -54,7 +57,12 @@ class ServiceScreen extends StatelessWidget {
                 size: TDButtonSize.large,
                 shape: TDButtonShape.round,
                 onTap: () {
-                  // TODO: 跳转到预约服务页面
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const BookingFormScreen(),
+                    ),
+                  );
                 },
               ),
             ),
@@ -89,7 +97,12 @@ class ServiceScreen extends StatelessWidget {
                   leftIcon: TDIcons.service,
                   arrow: true,
                   onClick: (cell) {
-                    // TODO: 跳转到客户服务页面
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const CustomerServiceScreen(),
+                      ),
+                    );
                   },
                 ),
               ],

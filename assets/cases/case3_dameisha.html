@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>大梅沙海滩应急救援案例</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+            line-height: 1.6;
+            color: #333;
+        }
+        .container {
+            max-width: 100%;
+            background: #fff;
+            min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            color: white;
+            padding: 40px 20px 60px;
+            text-align: center;
+            position: relative;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: #fff;
+            border-radius: 50% 50% 0 0;
+        }
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .header .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 20px;
+            margin-top: -20px;
+            position: relative;
+            z-index: 1;
+        }
+        .meta-info {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .meta-icon {
+            width: 48px;
+            height: 48px;
+            background: #FF9800;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 24px;
+        }
+        .meta-text {
+            flex: 1;
+        }
+        .meta-label {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 4px;
+        }
+        .meta-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+        .section {
+            margin-bottom: 24px;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #FF9800;
+            margin-bottom: 12px;
+            padding-left: 12px;
+            border-left: 4px solid #FF9800;
+        }
+        .section-content {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #FF9800;
+        }
+        .highlight-box p {
+            font-size: 14px;
+            color: #E65100;
+            margin: 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .stat-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px 8px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #FF9800;
+            margin-bottom: 4px;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+        .image-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 16px 0;
+            color: #999;
+            font-size: 14px;
+        }
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            background: #f8f9fa;
+            margin-top: 30px;
+        }
+        .footer-logo {
+            font-size: 18px;
+            font-weight: 600;
+            color: #FF9800;
+            margin-bottom: 8px;
+        }
+        .footer-text {
+            font-size: 12px;
+            color: #999;
+        }
+        .tag {
+            display: inline-block;
+            background: #fff3e0;
+            color: #FF9800;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        .timeline {
+            position: relative;
+            padding-left: 24px;
+            margin: 20px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #FF9800;
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: 20px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            background: #FF9800;
+            border-radius: 50%;
+        }
+        .timeline-time {
+            font-size: 12px;
+            color: #FF9800;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .timeline-content {
+            font-size: 14px;
+            color: #555;
+        }
+        .emergency-badge {
+            display: inline-block;
+            background: #f44336;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏖️ 大梅沙海滩应急救援</h1>
+            <p class="subtitle">智拾清澜 · 水下智能打捞服务</p>
+        </div>
+        
+        <div class="content">
+            <div class="meta-info">
+                <div class="meta-icon">🚨</div>
+                <div class="meta-text">
+                    <div class="meta-label">服务类型</div>
+                    <div class="meta-value">应急救援打捞</div>
+                </div>
+            </div>
+
+            <span class="emergency-badge">⚡ 紧急响应</span>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value">15</div>
+                    <div class="stat-label">分钟到达</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">分钟定位</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">人员下水</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">紧急情况</h2>
+                <p class="section-content">
+                    大梅沙海滩是深圳最受欢迎的海滨浴场之一。某日，一位游客在海边游玩时不慎将装有重要证件和贵重物品的包袋掉入海中。由于海浪较大，物品很快被冲走，游客焦急万分。
+                </p>
+            </div>
+
+            <div class="image-placeholder">
+                📸 大梅沙海滩现场
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">救援时间线</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-time">T+0分钟</div>
+                        <div class="timeline-content">接到游客求助电话，启动应急响应</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">T+15分钟</div>
+                        <div class="timeline-content">救援团队携带设备抵达现场</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">T+20分钟</div>
+                        <div class="timeline-content">水下机器人下水，开始搜索定位</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">T+25分钟</div>
+                        <div class="timeline-content">成功定位并打捞遗失物品</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">T+30分钟</div>
+                        <div class="timeline-content">物品完好归还，救援任务完成</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <p>⭐ <strong>客户好评：</strong>"真的太感谢了！没想到这么快就帮我找回了包，里面的证件都在！智拾清澜的响应速度和专业程度让我非常感动！"</p>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">救援难点</h2>
+                <p class="section-content">
+                    本次救援面临多重挑战：海浪较大导致能见度低、物品可能被海浪冲走、海滩游客众多需要快速作业避免影响他人。智拾清澜团队凭借丰富的经验和先进的设备，成功克服了这些困难。
+                </p>
+            </div>
+
+            <div class="image-placeholder">
+                🤖 水下机器人海中作业
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">技术亮点</h2>
+                <p class="section-content">
+                    <span class="tag">快速响应</span>
+                    <span class="tag">精准定位</span>
+                    <span class="tag">海况适应</span>
+                    <span class="tag">安全作业</span>
+                </p>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">服务承诺</h2>
+                <p class="section-content">
+                    智拾清澜承诺：接到求助后30分钟内到达现场，采用最安全、最高效的方式进行打捞作业。我们深知每一件遗失物品对您的意义，将全力以赴帮您找回。
+                </p>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">关于智拾清澜</h2>
+                <p class="section-content">
+                    智拾清澜是深圳市第二高级中学创客团队打造的水下智能打捞服务平台，专注于为海滩、景区、水域提供专业的应急救援和打捞服务。我们24小时待命，随时准备为您提供帮助。
+                </p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-logo">智拾清澜</div>
+            <p class="footer-text">水下智能打捞服务 · 让打捞不再难</p>
+            <p class="footer-text" style="margin-top: 8px;">📞 24小时服务热线：400-XXX-XXXX</p>
+        </div>
+    </div>
+</body>
+</html>

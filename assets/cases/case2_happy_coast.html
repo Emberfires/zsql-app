@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>欢乐海岸景观池维护案例</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+            line-height: 1.6;
+            color: #333;
+        }
+        .container {
+            max-width: 100%;
+            background: #fff;
+            min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+            color: white;
+            padding: 40px 20px 60px;
+            text-align: center;
+            position: relative;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: #fff;
+            border-radius: 50% 50% 0 0;
+        }
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .header .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 20px;
+            margin-top: -20px;
+            position: relative;
+            z-index: 1;
+        }
+        .meta-info {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .meta-icon {
+            width: 48px;
+            height: 48px;
+            background: #4CAF50;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 24px;
+        }
+        .meta-text {
+            flex: 1;
+        }
+        .meta-label {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 4px;
+        }
+        .meta-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+        .section {
+            margin-bottom: 24px;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #4CAF50;
+            margin-bottom: 12px;
+            padding-left: 12px;
+            border-left: 4px solid #4CAF50;
+        }
+        .section-content {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #4CAF50;
+        }
+        .highlight-box p {
+            font-size: 14px;
+            color: #2E7D32;
+            margin: 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .stat-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px 8px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #4CAF50;
+            margin-bottom: 4px;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+        .image-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 16px 0;
+            color: #999;
+            font-size: 14px;
+        }
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            background: #f8f9fa;
+            margin-top: 30px;
+        }
+        .footer-logo {
+            font-size: 18px;
+            font-weight: 600;
+            color: #4CAF50;
+            margin-bottom: 8px;
+        }
+        .footer-text {
+            font-size: 12px;
+            color: #999;
+        }
+        .tag {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #4CAF50;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        .service-list {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+        .service-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .service-item:last-child {
+            border-bottom: none;
+        }
+        .service-icon {
+            width: 36px;
+            height: 36px;
+            background: #4CAF50;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 18px;
+        }
+        .service-text {
+            flex: 1;
+        }
+        .service-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+        .service-desc {
+            font-size: 12px;
+            color: #666;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏖️ 欢乐海岸景观池维护</h1>
+            <p class="subtitle">智拾清澜 · 水下智能打捞服务</p>
+        </div>
+        
+        <div class="content">
+            <div class="meta-info">
+                <div class="meta-icon">🧹</div>
+                <div class="meta-text">
+                    <div class="meta-label">服务类型</div>
+                    <div class="meta-value">定期水域维护</div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value">每周</div>
+                    <div class="stat-label">维护频次</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">清洁度</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">人员下水</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">项目背景</h2>
+                <p class="section-content">
+                    欢乐海岸是深圳著名的文化旅游综合体，其景观池是景区的重要组成部分。为了保持水域清洁美观，景区需要定期进行水下杂物清理和维护工作。传统的人工清理方式存在效率低、风险高等问题。
+                </p>
+            </div>
+
+            <div class="image-placeholder">
+                📸 欢乐海岸景观池全景
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">服务内容</h2>
+                <div class="service-list">
+                    <div class="service-item">
+                        <div class="service-icon">🔍</div>
+                        <div class="service-text">
+                            <div class="service-title">水下巡检</div>
+                            <div class="service-desc">智能设备全面扫描池底状况</div>
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon">🗑️</div>
+                        <div class="service-text">
+                            <div class="service-title">杂物清理</div>
+                            <div class="service-desc">打捞落叶、垃圾等漂浮物</div>
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon">🌿</div>
+                        <div class="service-text">
+                            <div class="service-title">藻类控制</div>
+                            <div class="service-desc">清理池壁藻类，保持水质清澈</div>
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon">📊</div>
+                        <div class="service-text">
+                            <div class="service-title">定期报告</div>
+                            <div class="service-desc">提供详细的维护记录和建议</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <p>🎯 <strong>服务优势：</strong>采用智能水下机器人进行定期维护，全程无需人员下水，高效安全，不影响景区正常运营。</p>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">服务成果</h2>
+                <p class="section-content">
+                    通过智拾清澜的专业维护服务，欢乐海岸景观池始终保持清澈见底的水质，成为游客拍照打卡的热门景点。定期维护有效延长了景观池设施的使用寿命，降低了景区运营成本。
+                </p>
+            </div>
+
+            <div class="image-placeholder">
+                🤖 水下机器人作业中
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">技术亮点</h2>
+                <p class="section-content">
+                    <span class="tag">定期巡检</span>
+                    <span class="tag">智能清理</span>
+                    <span class="tag">环保作业</span>
+                    <span class="tag">零干扰</span>
+                </p>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">关于智拾清澜</h2>
+                <p class="section-content">
+                    智拾清澜是深圳市第二高级中学创客团队打造的水下智能打捞服务平台，致力于为广大景区、物业提供专业的水域维护解决方案。我们采用先进的水下机器人技术，让水域维护更加高效、安全、环保。
+                </p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-logo">智拾清澜</div>
+            <p class="footer-text">水下智能打捞服务 · 让打捞不再难</p>
+            <p class="footer-text" style="margin-top: 8px;">📞 服务热线：400-XXX-XXXX</p>
+        </div>
+    </div>
+</body>
+</html>

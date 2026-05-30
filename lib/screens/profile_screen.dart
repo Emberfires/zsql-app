@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:tdesign_flutter/tdesign_flutter.dart';
+import 'about_screen.dart';
+import 'contact_screen.dart';
+import 'customer_service_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -178,7 +180,30 @@ class ProfileScreen extends StatelessWidget {
                   color: Colors.grey,
                   size: 20,
                 ),
-                onTap: () {},
+                onTap: () {
+                  if (item['label'] == '关于我们') {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const AboutScreen(),
+                      ),
+                    );
+                  } else if (item['label'] == '联系我们') {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ContactScreen(),
+                      ),
+                    );
+                  } else if (item['label'] == '客户服务') {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const CustomerServiceScreen(),
+                      ),
+                    );
+                  }
+                },
               ),
               if (index < menuItems.length - 1)
                 Divider(

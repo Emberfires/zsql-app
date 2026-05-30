@@ -52,10 +52,16 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   void initState() {
     super.initState();
     _screens = [
-      HomeScreen(onBookService: () => _onItemTapped(1)),
+      HomeScreen(onBookService: _navigateToServiceScreen),
       const ServiceScreen(),
       const ProfileScreen(),
     ];
+  }
+
+  void _navigateToServiceScreen() {
+    setState(() {
+      _currentIndex = 1;
+    });
   }
 
   void _onItemTapped(int index) {

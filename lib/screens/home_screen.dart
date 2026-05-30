@@ -9,6 +9,18 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: TDNavBar(
+        titleWidget: const Text(
+          '智拾清澜',
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+            color: Colors.black87,
+          ),
+        ),
+        centerTitle: true,
+        useDefaultBack: false,
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
@@ -18,7 +30,7 @@ class HomeScreen extends StatelessWidget {
               _buildCarousel(context),
               // 内容区域
               Container(
-                margin: const EdgeInsets.all(16),
+                margin: const EdgeInsets.symmetric(horizontal: 16),
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
                   color: Colors.white,
@@ -35,7 +47,7 @@ class HomeScreen extends StatelessWidget {
                         color: Color(0xFF2196F3),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 4),
                     // 副标题
                     const Text(
                       '低成本、低风险、全水域，让水下打捞不再难',
@@ -45,7 +57,7 @@ class HomeScreen extends StatelessWidget {
                       ),
                       textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 12),
                     const Text(
                       '深圳市第二高级中学创客团队',
                       style: TextStyle(
@@ -117,16 +129,19 @@ class HomeScreen extends StatelessWidget {
         'title': '深圳湾公园手机打捞',
         'desc': '游客手机不慎落入水中，团队接到预约后30分钟内完成打捞，手机完好无损归还失主。',
         'image': 'https://picsum.photos/120/90?random=4',
+        'htmlPath': 'assets/cases/case1_shenzhen_bay.html',
       },
       {
         'title': '欢乐海岸景观池维护',
         'desc': '定期清理景观池底部杂物，保持水域清洁，全程无需人员下水作业。',
         'image': 'https://picsum.photos/120/90?random=5',
+        'htmlPath': 'assets/cases/case2_happy_coast.html',
       },
       {
         'title': '大梅沙海滩应急救援',
         'desc': '快速响应游客遗失物品打捞需求，15分钟完成定位打捞，获得游客好评。',
         'image': 'https://picsum.photos/120/90?random=6',
+        'htmlPath': 'assets/cases/case3_dameisha.html',
       },
     ];
 
@@ -175,9 +190,9 @@ class HomeScreen extends StatelessWidget {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => const WebViewScreen(
-              url: 'https://mp.weixin.qq.com/s/gCJHjVJQzUURTy8MdP1zgA',
-              title: '案例详情',
+            builder: (context) => WebViewScreen(
+              url: 'file:///android_asset/flutter_assets/${caseItem['htmlPath']}',
+              title: caseItem['title'] ?? '案例详情',
             ),
           ),
         );
