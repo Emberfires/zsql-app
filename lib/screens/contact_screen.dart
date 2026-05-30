@@ -20,13 +20,19 @@ class ContactScreen extends StatelessWidget {
         surfaceTintColor: Colors.white,
         elevation: 0.5,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, size: 20, color: Colors.black87),
+          icon: const Icon(
+            Icons.arrow_back_ios,
+            size: 20,
+            color: Colors.black87,
+          ),
           onPressed: () => Navigator.pop(context),
         ),
       ),
       body: SafeArea(
         child: ListView(
-          physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+          physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics(),
+          ),
           children: [
             const SizedBox(height: 32),
             _buildHeader(),
@@ -71,10 +77,7 @@ class ContactScreen extends StatelessWidget {
         const SizedBox(height: 8),
         const Text(
           '我们将竭诚为您服务',
-          style: TextStyle(
-            fontSize: 14,
-            color: Colors.grey,
-          ),
+          style: TextStyle(fontSize: 14, color: Colors.grey),
         ),
       ],
     );
@@ -97,11 +100,7 @@ class ContactScreen extends StatelessWidget {
               color: const Color(0xFFE8F5E9),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(
-              Icons.phone,
-              size: 24,
-              color: Color(0xFF4CAF50),
-            ),
+            child: const Icon(Icons.phone, size: 24, color: Color(0xFF4CAF50)),
           ),
           const SizedBox(width: 16),
           Expanded(
@@ -110,10 +109,7 @@ class ContactScreen extends StatelessWidget {
               children: [
                 const Text(
                   '服务热线',
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: Colors.grey,
-                  ),
+                  style: TextStyle(fontSize: 13, color: Colors.grey),
                 ),
                 const SizedBox(height: 4),
                 const Text(
@@ -176,10 +172,7 @@ class ContactScreen extends StatelessWidget {
               children: [
                 const Text(
                   '电子邮箱',
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: Colors.grey,
-                  ),
+                  style: TextStyle(fontSize: 13, color: Colors.grey),
                 ),
                 const SizedBox(height: 4),
                 const Text(
@@ -200,11 +193,7 @@ class ContactScreen extends StatelessWidget {
               color: const Color(0xFFFF9800),
               borderRadius: BorderRadius.circular(18),
             ),
-            child: const Icon(
-              Icons.send,
-              size: 18,
-              color: Colors.white,
-            ),
+            child: const Icon(Icons.send, size: 18, color: Colors.white),
           ),
         ],
       ),
@@ -241,10 +230,7 @@ class ContactScreen extends StatelessWidget {
               children: [
                 const Text(
                   '服务时间',
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: Colors.grey,
-                  ),
+                  style: TextStyle(fontSize: 13, color: Colors.grey),
                 ),
                 const SizedBox(height: 4),
                 const Text(

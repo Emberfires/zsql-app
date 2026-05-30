@@ -11,7 +11,9 @@ class ProfileScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: ListView(
-          physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+          physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics(),
+          ),
           children: [
             // 头部淡蓝色区域
             _buildHeader(context),
@@ -46,11 +48,7 @@ class ProfileScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(40),
               border: Border.all(color: Colors.grey.shade300, width: 1),
             ),
-            child: Icon(
-              Icons.person,
-              size: 48,
-              color: Colors.grey.shade400,
-            ),
+            child: Icon(Icons.person, size: 48, color: Colors.grey.shade400),
           ),
           const SizedBox(height: 16),
 
@@ -121,17 +119,17 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFFFF3E0),
                     borderRadius: BorderRadius.circular(4),
                   ),
                   child: const Text(
                     '待联系',
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: Color(0xFFFF9800),
-                    ),
+                    style: TextStyle(fontSize: 13, color: Color(0xFFFF9800)),
                   ),
                 ),
               ],
@@ -145,9 +143,17 @@ class ProfileScreen extends StatelessWidget {
   // 菜单列表
   Widget _buildMenuList(BuildContext context) {
     final menuItems = [
-      {'icon': Icons.headset_mic, 'label': '客户服务', 'color': const Color(0xFF4CAF50)},
+      {
+        'icon': Icons.headset_mic,
+        'label': '客户服务',
+        'color': const Color(0xFF4CAF50),
+      },
       {'icon': Icons.phone, 'label': '联系我们', 'color': const Color(0xFFF44336)},
-      {'icon': Icons.info_outline, 'label': '关于我们', 'color': const Color(0xFF2196F3)},
+      {
+        'icon': Icons.info_outline,
+        'label': '关于我们',
+        'color': const Color(0xFF2196F3),
+      },
     ];
 
     return Container(
@@ -170,10 +176,7 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 title: Text(
                   item['label'] as String,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    color: Colors.black87,
-                  ),
+                  style: const TextStyle(fontSize: 15, color: Colors.black87),
                 ),
                 trailing: const Icon(
                   Icons.chevron_right,
@@ -206,11 +209,7 @@ class ProfileScreen extends StatelessWidget {
                 },
               ),
               if (index < menuItems.length - 1)
-                Divider(
-                  height: 1,
-                  indent: 56,
-                  color: Colors.grey.shade200,
-                ),
+                Divider(height: 1, indent: 56, color: Colors.grey.shade200),
             ],
           );
         }).toList(),

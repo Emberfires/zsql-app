@@ -10,14 +10,12 @@ class ServiceScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: TDNavBar(
-        title: '服务',
-        centerTitle: true,
-        useDefaultBack: false,
-      ),
+      appBar: TDNavBar(title: '服务', centerTitle: true, useDefaultBack: false),
       body: SafeArea(
         child: ListView(
-          physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+          physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics(),
+          ),
           padding: const EdgeInsets.all(16),
           children: [
             // 产品图片

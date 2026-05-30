@@ -14,10 +14,7 @@ class ServicePriceDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: TDNavBar(
-        title: title,
-        centerTitle: true,
-      ),
+      appBar: TDNavBar(title: title, centerTitle: true),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
@@ -36,10 +33,7 @@ class ServicePriceDetailScreen extends StatelessWidget {
                   children: [
                     const Text(
                       '服务价格',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.white70,
-                      ),
+                      style: TextStyle(fontSize: 14, color: Colors.white70),
                     ),
                     const SizedBox(height: 8),
                     Text(
@@ -53,10 +47,7 @@ class ServicePriceDetailScreen extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       title,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        color: Colors.white,
-                      ),
+                      style: const TextStyle(fontSize: 16, color: Colors.white),
                     ),
                   ],
                 ),
@@ -67,22 +58,10 @@ class ServicePriceDetailScreen extends StatelessWidget {
               TDCellGroup(
                 title: '服务详情',
                 cells: [
-                  TDCell(
-                    title: '服务类型',
-                    note: title,
-                  ),
-                  TDCell(
-                    title: '基础价格',
-                    note: price,
-                  ),
-                  TDCell(
-                    title: '服务时长',
-                    note: '约30-60分钟',
-                  ),
-                  TDCell(
-                    title: '服务范围',
-                    note: '深圳市内',
-                  ),
+                  TDCell(title: '服务类型', note: title),
+                  TDCell(title: '基础价格', note: price),
+                  TDCell(title: '服务时长', note: '约30-60分钟'),
+                  TDCell(title: '服务范围', note: '深圳市内'),
                 ],
               ),
               const SizedBox(height: 16),
@@ -91,14 +70,8 @@ class ServicePriceDetailScreen extends StatelessWidget {
               TDCellGroup(
                 title: '服务说明',
                 cells: [
-                  TDCell(
-                    title: '价格说明',
-                    description: _getPriceDescription(),
-                  ),
-                  TDCell(
-                    title: '注意事项',
-                    description: _getNotice(),
-                  ),
+                  TDCell(title: '价格说明', description: _getPriceDescription()),
+                  TDCell(title: '注意事项', description: _getNotice()),
                 ],
               ),
               const SizedBox(height: 24),

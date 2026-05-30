@@ -12,11 +12,10 @@ class CustomerServiceScreen extends StatelessWidget {
       body: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light,
         child: CustomScrollView(
-          physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-          slivers: [
-            _buildHeader(context),
-            _buildContent(context),
-          ],
+          physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics(),
+          ),
+          slivers: [_buildHeader(context), _buildContent(context)],
         ),
       ),
     );
@@ -29,10 +28,7 @@ class CustomerServiceScreen extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [
-              const Color(0xFF2196F3),
-              const Color(0xFF1976D2),
-            ],
+            colors: [const Color(0xFF2196F3), const Color(0xFF1976D2)],
           ),
         ),
         padding: EdgeInsets.fromLTRB(
@@ -73,10 +69,7 @@ class CustomerServiceScreen extends StatelessWidget {
             const SizedBox(height: 20),
             const Text(
               '智拾清澜 · 专业水下打捞服务',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.white70,
-              ),
+              style: TextStyle(fontSize: 14, color: Colors.white70),
             ),
           ],
         ),
@@ -121,11 +114,13 @@ class CustomerServiceScreen extends StatelessWidget {
         children: [
           _buildSectionTitle('服务类型'),
           const SizedBox(height: 12),
-          ...serviceTypes.map((item) => _buildServiceTypeItem(
-                item['icon']!,
-                item['label']!,
-                item['desc']!,
-              )),
+          ...serviceTypes.map(
+            (item) => _buildServiceTypeItem(
+              item['icon']!,
+              item['label']!,
+              item['desc']!,
+            ),
+          ),
         ],
       ),
     );
@@ -177,19 +172,12 @@ class CustomerServiceScreen extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   desc,
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: Colors.grey.shade600,
-                  ),
+                  style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
                 ),
               ],
             ),
           ),
-          Icon(
-            Icons.chevron_right,
-            color: Colors.grey.shade400,
-            size: 20,
-          ),
+          Icon(Icons.chevron_right, color: Colors.grey.shade400, size: 20),
         ],
       ),
     );
@@ -205,38 +193,24 @@ class CustomerServiceScreen extends StatelessWidget {
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: Row(
               children: [
-                Expanded(
-                  child: _buildStatItem('500+', '成功案例'),
-                ),
-                Container(
-                  width: 1,
-                  height: 40,
-                  color: Colors.grey.shade200,
-                ),
-                Expanded(
-                  child: _buildStatItem('30min', '平均响应'),
-                ),
-                Container(
-                  width: 1,
-                  height: 40,
-                  color: Colors.grey.shade200,
-                ),
-                Expanded(
-                  child: _buildStatItem('100%', '客户满意'),
-                ),
+                Expanded(child: _buildStatItem('500+', '成功案例')),
+                Container(width: 1, height: 40, color: Colors.grey.shade200),
+                Expanded(child: _buildStatItem('30min', '平均响应')),
+                Container(width: 1, height: 40, color: Colors.grey.shade200),
+                Expanded(child: _buildStatItem('100%', '客户满意')),
               ],
             ),
           ),
@@ -259,10 +233,7 @@ class CustomerServiceScreen extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           label,
-          style: TextStyle(
-            fontSize: 12,
-            color: Colors.grey.shade600,
-          ),
+          style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
         ),
       ],
     );
@@ -301,7 +272,7 @@ class CustomerServiceScreen extends StatelessWidget {
                 final index = entry.key;
                 final item = entry.value;
                 final isLast = index == processSteps.length - 1;
-                
+
                 return Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -329,7 +300,9 @@ class CustomerServiceScreen extends StatelessWidget {
                           Container(
                             width: 2,
                             height: 40,
-                            color: const Color(0xFF2196F3).withValues(alpha: 0.3),
+                            color: const Color(
+                              0xFF2196F3,
+                            ).withValues(alpha: 0.3),
                           ),
                       ],
                     ),
@@ -376,18 +349,9 @@ class CustomerServiceScreen extends StatelessWidget {
         'question': '打捞服务需要多长时间？',
         'answer': '一般情况下，打捞服务在30-60分钟内完成。具体时间根据物品位置和水域情况而定。',
       },
-      {
-        'question': '打捞成功率如何？',
-        'answer': '我们使用专业的水下智能设备，打捞成功率达到95%以上。',
-      },
-      {
-        'question': '服务费用如何计算？',
-        'answer': '根据打捞物品类型和水域复杂程度收费，具体价格可在服务价格页面查看。',
-      },
-      {
-        'question': '如何预约服务？',
-        'answer': '点击首页"立即预约服务"按钮，填写相关信息即可预约。',
-      },
+      {'question': '打捞成功率如何？', 'answer': '我们使用专业的水下智能设备，打捞成功率达到95%以上。'},
+      {'question': '服务费用如何计算？', 'answer': '根据打捞物品类型和水域复杂程度收费，具体价格可在服务价格页面查看。'},
+      {'question': '如何预约服务？', 'answer': '点击首页"立即预约服务"按钮，填写相关信息即可预约。'},
     ];
 
     return Container(
@@ -397,7 +361,9 @@ class CustomerServiceScreen extends StatelessWidget {
         children: [
           _buildSectionTitle('常见问题'),
           const SizedBox(height: 12),
-          ...faqList.map((faq) => _buildFaqItem(faq['question']!, faq['answer']!)),
+          ...faqList.map(
+            (faq) => _buildFaqItem(faq['question']!, faq['answer']!),
+          ),
         ],
       ),
     );
@@ -407,18 +373,18 @@ class CustomerServiceScreen extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 8,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: Column(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
@@ -476,26 +442,17 @@ class CustomerServiceScreen extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            const Color(0xFFE3F2FD),
-            const Color(0xFFBBDEFB),
-          ],
+          colors: [const Color(0xFFE3F2FD), const Color(0xFFBBDEFB)],
         ),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: const Color(0xFF2196F3),
-          width: 2,
-        ),
+        border: Border.all(color: const Color(0xFF2196F3), width: 2),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Text(
-                '💡 ',
-                style: TextStyle(fontSize: 20),
-              ),
+              const Text('💡 ', style: TextStyle(fontSize: 20)),
               Text(
                 '需要帮助？',
                 style: const TextStyle(
@@ -511,7 +468,11 @@ class CustomerServiceScreen extends StatelessWidget {
           const SizedBox(height: 12),
           _buildContactItem(Icons.email_outlined, '客服邮箱', 'service@zsql.com'),
           const SizedBox(height: 12),
-          _buildContactItem(Icons.access_time_outlined, '服务时间', '每天 8:00-22:00'),
+          _buildContactItem(
+            Icons.access_time_outlined,
+            '服务时间',
+            '每天 8:00-22:00',
+          ),
           const SizedBox(height: 20),
           SizedBox(
             width: double.infinity,
@@ -534,11 +495,7 @@ class CustomerServiceScreen extends StatelessWidget {
   Widget _buildContactItem(IconData icon, String label, String value) {
     return Row(
       children: [
-        Icon(
-          icon,
-          size: 18,
-          color: const Color(0xFF1565C0),
-        ),
+        Icon(icon, size: 18, color: const Color(0xFF1565C0)),
         const SizedBox(width: 8),
         Text(
           label,
@@ -551,10 +508,7 @@ class CustomerServiceScreen extends StatelessWidget {
         const SizedBox(width: 8),
         Text(
           value,
-          style: const TextStyle(
-            fontSize: 14,
-            color: Color(0xFF1565C0),
-          ),
+          style: const TextStyle(fontSize: 14, color: Color(0xFF1565C0)),
         ),
       ],
     );
@@ -565,10 +519,7 @@ class CustomerServiceScreen extends StatelessWidget {
       padding: const EdgeInsets.only(left: 12),
       decoration: BoxDecoration(
         border: Border(
-          left: BorderSide(
-            color: const Color(0xFF2196F3),
-            width: 4,
-          ),
+          left: BorderSide(color: const Color(0xFF2196F3), width: 4),
         ),
       ),
       child: Text(
@@ -591,7 +542,8 @@ class CustomerServiceScreen extends StatelessWidget {
             context,
             MaterialPageRoute(
               builder: (context) => const WebViewScreen(
-                url: 'https://chatbot.weixin.qq.com/webapp/w5bwosE2h6ql7gDMEU5IkvSTyzDofP?isFloat=true',
+                url:
+                    'https://chatbot.weixin.qq.com/webapp/w5bwosE2h6ql7gDMEU5IkvSTyzDofP?isFloat=true',
                 title: '智拾清澜服务门户',
               ),
             ),
@@ -602,17 +554,11 @@ class CustomerServiceScreen extends StatelessWidget {
           decoration: BoxDecoration(
             color: const Color(0xFFFFF3E0),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: const Color(0xFFFF9800),
-              width: 2,
-            ),
+            border: Border.all(color: const Color(0xFFFF9800), width: 2),
           ),
           child: Row(
             children: [
-              const Text(
-                '💬',
-                style: TextStyle(fontSize: 32),
-              ),
+              const Text('💬', style: TextStyle(fontSize: 32)),
               const SizedBox(width: 16),
               Expanded(
                 child: Column(

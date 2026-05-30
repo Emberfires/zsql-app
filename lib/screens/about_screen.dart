@@ -20,13 +20,19 @@ class AboutScreen extends StatelessWidget {
         surfaceTintColor: Colors.white,
         elevation: 0.5,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, size: 20, color: Colors.black87),
+          icon: const Icon(
+            Icons.arrow_back_ios,
+            size: 20,
+            color: Colors.black87,
+          ),
           onPressed: () => Navigator.pop(context),
         ),
       ),
       body: SafeArea(
         child: ListView(
-          physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+          physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics(),
+          ),
           children: [
             const SizedBox(height: 24),
             _buildHeader(),
@@ -80,10 +86,7 @@ class AboutScreen extends StatelessWidget {
         const SizedBox(height: 8),
         const Text(
           '深圳市第二高级中学创客团队',
-          style: TextStyle(
-            fontSize: 14,
-            color: Colors.grey,
-          ),
+          style: TextStyle(fontSize: 14, color: Colors.grey),
         ),
       ],
     );
@@ -105,21 +108,13 @@ class AboutScreen extends StatelessWidget {
           const Text(
             '智拾清澜是一款专注于水下打捞服务的智能平台，由深圳市第二高级中学创客团队自主研发。'
             '我们致力于通过科技创新，解决传统水下打捞作业中成本高、风险大、效率低等痛点问题。',
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.black87,
-              height: 1.6,
-            ),
+            style: TextStyle(fontSize: 14, color: Colors.black87, height: 1.6),
           ),
           const SizedBox(height: 12),
           const Text(
             '我们的智能打捞设备无需人员下水，即可实现全水域覆盖、精准定位、高效打捞，'
             '真正做到"低成本、低风险、全水域"，让水下打捞不再难。',
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.black87,
-              height: 1.6,
-            ),
+            style: TextStyle(fontSize: 14, color: Colors.black87, height: 1.6),
           ),
         ],
       ),
@@ -137,21 +132,9 @@ class AboutScreen extends StatelessWidget {
       child: const Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          _StatItem(
-            value: '10+',
-            label: '景区',
-            subLabel: '服务覆盖',
-          ),
-          _StatItem(
-            value: '15-30',
-            label: '分钟完成',
-            subLabel: '打捞效率',
-          ),
-          _StatItem(
-            value: '0',
-            label: '人员下水',
-            subLabel: '安全保障',
-          ),
+          _StatItem(value: '10+', label: '景区', subLabel: '服务覆盖'),
+          _StatItem(value: '15-30', label: '分钟完成', subLabel: '打捞效率'),
+          _StatItem(value: '0', label: '人员下水', subLabel: '安全保障'),
         ],
       ),
     );
@@ -215,7 +198,11 @@ class AboutScreen extends StatelessWidget {
           const SizedBox(height: 12),
           _buildContactItem(Icons.phone_outlined, '电话', '0755-12345678'),
           const SizedBox(height: 12),
-          _buildContactItem(Icons.location_on_outlined, '地址', '深圳市南山区深圳市第二高级中学'),
+          _buildContactItem(
+            Icons.location_on_outlined,
+            '地址',
+            '深圳市南山区深圳市第二高级中学',
+          ),
         ],
       ),
     );
@@ -223,13 +210,7 @@ class AboutScreen extends StatelessWidget {
 
   Widget _buildVersionInfo() {
     return const Center(
-      child: Text(
-        'v1.0.0',
-        style: TextStyle(
-          fontSize: 13,
-          color: Colors.grey,
-        ),
-      ),
+      child: Text('v1.0.0', style: TextStyle(fontSize: 13, color: Colors.grey)),
     );
   }
 
@@ -272,11 +253,7 @@ class AboutScreen extends StatelessWidget {
             color: const Color(0xFFE3F2FD),
             borderRadius: BorderRadius.circular(10),
           ),
-          child: Icon(
-            icon,
-            size: 22,
-            color: const Color(0xFF2196F3),
-          ),
+          child: Icon(icon, size: 22, color: const Color(0xFF2196F3)),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -310,18 +287,11 @@ class AboutScreen extends StatelessWidget {
   Widget _buildContactItem(IconData icon, String label, String value) {
     return Row(
       children: [
-        Icon(
-          icon,
-          size: 22,
-          color: Colors.grey,
-        ),
+        Icon(icon, size: 22, color: Colors.grey),
         const SizedBox(width: 12),
         Text(
           '$label：',
-          style: const TextStyle(
-            fontSize: 14,
-            color: Colors.grey,
-          ),
+          style: const TextStyle(fontSize: 14, color: Colors.grey),
         ),
         Text(
           value,
@@ -362,18 +332,12 @@ class _StatItem extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 12,
-            color: Colors.black87,
-          ),
+          style: const TextStyle(fontSize: 12, color: Colors.black87),
         ),
         const SizedBox(height: 2),
         Text(
           subLabel,
-          style: const TextStyle(
-            fontSize: 11,
-            color: Colors.grey,
-          ),
+          style: const TextStyle(fontSize: 11, color: Colors.grey),
         ),
       ],
     );

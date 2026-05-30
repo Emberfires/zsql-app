@@ -74,7 +74,8 @@ class _ReusableWebViewState extends State<ReusableWebView> {
                 }
                 // 处理缓存错误，尝试重新加载
                 if (error.errorCode == -400 || // ERR_CACHE_MISS
-                    error.errorCode == -1) {   // ERROR_UNKNOWN
+                    error.errorCode == -1) {
+                  // ERROR_UNKNOWN
                   _controller.reload();
                 }
               },
@@ -90,10 +91,14 @@ class _ReusableWebViewState extends State<ReusableWebView> {
   }
 
   Future<void> _loadUrl() async {
-    _isLocalAssetHtml = widget.url.startsWith('file://') && widget.url.endsWith('.html');
+    _isLocalAssetHtml =
+        widget.url.startsWith('file://') && widget.url.endsWith('.html');
     try {
       if (_isLocalAssetHtml) {
-        final String assetPath = widget.url.replaceFirst('file:///android_asset/flutter_assets/', '');
+        final String assetPath = widget.url.replaceFirst(
+          'file:///android_asset/flutter_assets/',
+          '',
+        );
         final String htmlContent = await rootBundle.loadString(assetPath);
         await _controller.loadHtmlString(htmlContent, baseUrl: 'about:blank');
       } else {
@@ -104,9 +109,15 @@ class _ReusableWebViewState extends State<ReusableWebView> {
       if (mounted) {
         if (_isLocalAssetHtml) {
           try {
-            final String assetPath = widget.url.replaceFirst('file:///android_asset/flutter_assets/', '');
+            final String assetPath = widget.url.replaceFirst(
+              'file:///android_asset/flutter_assets/',
+              '',
+            );
             final String htmlContent = await rootBundle.loadString(assetPath);
-            await _controller.loadHtmlString(htmlContent, baseUrl: 'about:blank');
+            await _controller.loadHtmlString(
+              htmlContent,
+              baseUrl: 'about:blank',
+            );
           } catch (_) {
             await _controller.loadRequest(Uri.parse(widget.url));
           }
@@ -158,13 +169,13 @@ class _ReusableWebViewState extends State<ReusableWebView> {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 12,
+                  ),
                   child: Text(
                     '此页面由 $providerText 提供',
-                    style: const TextStyle(
-                      fontSize: 14,
-                      color: Colors.grey,
-                    ),
+                    style: const TextStyle(fontSize: 14, color: Colors.grey),
                   ),
                 ),
                 const Divider(height: 1),
@@ -211,7 +222,9 @@ class _ReusableWebViewState extends State<ReusableWebView> {
                         InkWell(
                           onTap: () async {
                             Navigator.pop(context);
-                            await Clipboard.setData(ClipboardData(text: _currentUrl));
+                            await Clipboard.setData(
+                              ClipboardData(text: _currentUrl),
+                            );
                             if (context.mounted) {
                               TDToast.showText('链接已复制', context: context);
                             }
@@ -250,7 +263,10 @@ class _ReusableWebViewState extends State<ReusableWebView> {
                             Navigator.pop(context);
                             final uri = Uri.parse(_currentUrl);
                             if (await canLaunchUrl(uri)) {
-                              await launchUrl(uri, mode: LaunchMode.externalApplication);
+                              await launchUrl(
+                                uri,
+                                mode: LaunchMode.externalApplication,
+                              );
                             }
                           },
                           child: Column(
@@ -298,15 +314,14 @@ class _ReusableWebViewState extends State<ReusableWebView> {
       children: [
         WebViewWidget(controller: _controller),
         if (widget.showLoading && _isLoading)
-          Center(
-            child: TDLoading(size: widget.loadingSize),
-          ),
+          Center(child: TDLoading(size: widget.loadingSize)),
       ],
     );
 
     if (widget.showAppBar) {
       return Scaffold(
-        appBar: widget.appBar ??
+        appBar:
+            widget.appBar ??
             TDNavBar(
               title: widget.title ?? '',
               centerTitle: true,

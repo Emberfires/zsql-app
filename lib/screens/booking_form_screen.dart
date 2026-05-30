@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:tdesign_flutter/tdesign_flutter.dart';
 import 'package:image_picker/image_picker.dart';
+import 'location_mark.dart';
 
 class BookingFormScreen extends StatefulWidget {
   const BookingFormScreen({super.key});
@@ -40,6 +41,11 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
   void initState() {
     super.initState();
     _customItemController.addListener(_onCustomItemChanged);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        FocusScope.of(context).unfocus();
+      }
+    });
   }
 
   @override
@@ -66,25 +72,32 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
         centerTitle: true,
         useDefaultBack: true,
       ),
-      body: Form(
-        key: _formKey,
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildHeader(),
-              const SizedBox(height: 16),
-              _buildFormCard(),
-              const SizedBox(height: 16),
-              _buildMediaSection(),
-              const SizedBox(height: 16),
-              _buildTermsSection(),
-              const SizedBox(height: 24),
-              _buildSubmitButton(),
-              const SizedBox(height: 32),
-            ],
+      body: GestureDetector(
+        onTap: () {
+          FocusScope.of(context).unfocus();
+        },
+        child: Form(
+          key: _formKey,
+          child: SingleChildScrollView(
+            physics: const BouncingScrollPhysics(
+              parent: AlwaysScrollableScrollPhysics(),
+            ),
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildHeader(),
+                const SizedBox(height: 16),
+                _buildFormCard(),
+                const SizedBox(height: 16),
+                _buildMediaSection(),
+                const SizedBox(height: 16),
+                _buildTermsSection(),
+                const SizedBox(height: 24),
+                _buildSubmitButton(),
+                const SizedBox(height: 32),
+              ],
+            ),
           ),
         ),
       ),
@@ -112,10 +125,7 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
           const SizedBox(height: 8),
           Text(
             '我们会在24小时内联系您，请填写准确信息',
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.grey.shade600,
-            ),
+            style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
           ),
         ],
       ),
@@ -196,17 +206,17 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
           keyboardType: keyboardType,
           decoration: InputDecoration(
             hintText: hintText,
-            hintStyle: TextStyle(
-              fontSize: 14,
-              color: Colors.grey.shade500,
-            ),
+            hintStyle: TextStyle(fontSize: 14, color: Colors.grey.shade500),
             filled: true,
             fillColor: const Color(0xFFF8F9FA),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(6),
               borderSide: BorderSide.none,
             ),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 14,
+            ),
           ),
           validator: validator,
         ),
@@ -243,22 +253,20 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
           controller: _phoneController,
           keyboardType: TextInputType.number,
           maxLength: 11,
-          inputFormatters: [
-            FilteringTextInputFormatter.digitsOnly,
-          ],
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
           decoration: InputDecoration(
             hintText: '请输入手机号码',
-            hintStyle: TextStyle(
-              fontSize: 14,
-              color: Colors.grey.shade500,
-            ),
+            hintStyle: TextStyle(fontSize: 14, color: Colors.grey.shade500),
             filled: true,
             fillColor: const Color(0xFFF8F9FA),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(6),
               borderSide: BorderSide.none,
             ),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 14,
+            ),
             counterText: '',
           ),
           validator: (value) {
@@ -317,7 +325,10 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
                     borderRadius: BorderRadius.circular(6),
                     borderSide: BorderSide.none,
                   ),
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 14,
+                  ),
                 ),
               ),
             ),
@@ -440,7 +451,10 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
               child: GestureDetector(
                 onTap: _showDatePicker,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 14,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFF8F9FA),
                     borderRadius: BorderRadius.circular(6),
@@ -478,7 +492,9 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
             const SizedBox(width: 8),
             _buildQuickDateChip('昨天', () {
               setState(() {
-                _selectedDate = DateTime.now().subtract(const Duration(days: 1));
+                _selectedDate = DateTime.now().subtract(
+                  const Duration(days: 1),
+                );
               });
             }),
           ],
@@ -591,10 +607,7 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
             maxLines: 4,
             decoration: InputDecoration(
               hintText: '请描述物品细节（颜色、品牌等）',
-              hintStyle: TextStyle(
-                fontSize: 14,
-                color: Colors.grey.shade500,
-              ),
+              hintStyle: TextStyle(fontSize: 14, color: Colors.grey.shade500),
               contentPadding: const EdgeInsets.all(12),
               border: InputBorder.none,
             ),
@@ -656,10 +669,7 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
       decoration: BoxDecoration(
         color: const Color(0xFFF8F9FA),
         borderRadius: BorderRadius.circular(8),
-        image: DecorationImage(
-          image: NetworkImage(photo),
-          fit: BoxFit.cover,
-        ),
+        image: DecorationImage(image: NetworkImage(photo), fit: BoxFit.cover),
       ),
       child: Stack(
         children: [
@@ -678,11 +688,7 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
                   color: Colors.black54,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
-                  Icons.close,
-                  size: 14,
-                  color: Colors.white,
-                ),
+                child: const Icon(Icons.close, size: 14, color: Colors.white),
               ),
             ),
           ),
@@ -704,18 +710,11 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.add,
-              size: 28,
-              color: Colors.grey.shade400,
-            ),
+            Icon(Icons.add, size: 28, color: Colors.grey.shade400),
             const SizedBox(height: 4),
             Text(
               '添加照片',
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey.shade500,
-              ),
+              style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
             ),
           ],
         ),
@@ -739,10 +738,7 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
             ),
             Text(
               '(限100MB以内)',
-              style: TextStyle(
-                fontSize: 13,
-                color: Colors.grey.shade500,
-              ),
+              style: TextStyle(fontSize: 13, color: Colors.grey.shade500),
             ),
           ],
         ),
@@ -766,11 +762,7 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          const Icon(
-            Icons.videocam,
-            size: 48,
-            color: Color(0xFF2196F3),
-          ),
+          const Icon(Icons.videocam, size: 48, color: Color(0xFF2196F3)),
           Positioned(
             top: 8,
             right: 8,
@@ -786,11 +778,7 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
                   color: Colors.black54,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
-                  Icons.close,
-                  size: 16,
-                  color: Colors.white,
-                ),
+                child: const Icon(Icons.close, size: 16, color: Colors.white),
               ),
             ),
           ),
@@ -812,18 +800,11 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.add,
-              size: 32,
-              color: Colors.grey.shade400,
-            ),
+            Icon(Icons.add, size: 32, color: Colors.grey.shade400),
             const SizedBox(height: 8),
             Text(
               '添加视频',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.grey.shade500,
-              ),
+              style: TextStyle(fontSize: 14, color: Colors.grey.shade500),
             ),
           ],
         ),
@@ -861,14 +842,12 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
                       width: 1.5,
                     ),
                     borderRadius: BorderRadius.circular(4),
-                    color: _agreedToTerms ? const Color(0xFF2196F3) : Colors.white,
+                    color: _agreedToTerms
+                        ? const Color(0xFF2196F3)
+                        : Colors.white,
                   ),
                   child: _agreedToTerms
-                      ? const Icon(
-                          Icons.check,
-                          size: 14,
-                          color: Colors.white,
-                        )
+                      ? const Icon(Icons.check, size: 14, color: Colors.white)
                       : null,
                 ),
               ),
@@ -919,7 +898,8 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
   }
 
   Widget _buildSubmitButton() {
-    final bool isValid = _agreedToTerms &&
+    final bool isValid =
+        _agreedToTerms &&
         _nameController.text.isNotEmpty &&
         _phoneController.text.isNotEmpty &&
         _locationController.text.isNotEmpty &&
@@ -943,8 +923,16 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
     );
   }
 
-  void _showLocationPicker() {
-    TDToast.showText('选择地址功能开发中', context: context);
+  void _showLocationPicker() async {
+    final result = await Navigator.push<LocationPickResult>(
+      context,
+      MaterialPageRoute(builder: (context) => const LocationMarkPage()),
+    );
+    if (result != null && mounted) {
+      setState(() {
+        _locationController.text = result.address;
+      });
+    }
   }
 
   void _showItemTypePicker() {
@@ -1017,33 +1005,33 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
   }
 
   void _showTimePicker() {
-    final size = MediaQuery.of(context).size;
-    final initialDate = _selectedDate ?? DateTime.now();
     final initialTime = _selectedTime ?? TimeOfDay.now();
-    final initialDateTime = DateTime(
-      initialDate.year,
-      initialDate.month,
-      initialDate.day,
-      initialTime.hour,
-      initialTime.minute,
-    );
-    TDCalendarPopup(
+    TDPicker.showDatePicker(
       context,
-      visible: true,
-      onConfirm: (value) {
-        if (value.isNotEmpty) {
-          final dateTime = DateTime.fromMillisecondsSinceEpoch(value[0]);
-          setState(() {
-            _selectedTime = TimeOfDay.fromDateTime(dateTime);
-          });
-        }
+      title: '请选择落水时间',
+      onConfirm: (selected) {
+        setState(() {
+          _selectedTime = TimeOfDay(
+            hour: selected['hour']!,
+            minute: selected['minute']!,
+          );
+        });
+        Navigator.of(context).pop();
       },
-      child: TDCalendar(
-        title: '请选择落水时间',
-        value: [initialDateTime.millisecondsSinceEpoch],
-        height: size.height * 0.92,
-        useTimePicker: true,
-      ),
+      useYear: false,
+      useMonth: false,
+      useDay: false,
+      useHour: true,
+      useMinute: true,
+      dateStart: [2020, 1, 1],
+      dateEnd: [2030, 12, 31],
+      initialDate: [
+        DateTime.now().year,
+        DateTime.now().month,
+        DateTime.now().day,
+        initialTime.hour,
+        initialTime.minute,
+      ],
     );
   }
 
@@ -1054,7 +1042,9 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
     }
     _showImageSourcePicker(
       onCamera: () async {
-        final XFile? photo = await _picker.pickImage(source: ImageSource.camera);
+        final XFile? photo = await _picker.pickImage(
+          source: ImageSource.camera,
+        );
         if (photo != null && mounted) {
           setState(() {
             _photos.add(photo.path);
@@ -1062,7 +1052,9 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
         }
       },
       onGallery: () async {
-        final XFile? photo = await _picker.pickImage(source: ImageSource.gallery);
+        final XFile? photo = await _picker.pickImage(
+          source: ImageSource.gallery,
+        );
         if (photo != null && mounted) {
           setState(() {
             _photos.add(photo.path);
@@ -1075,7 +1067,9 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
   void _addVideo() {
     _showImageSourcePicker(
       onCamera: () async {
-        final XFile? video = await _picker.pickVideo(source: ImageSource.camera);
+        final XFile? video = await _picker.pickVideo(
+          source: ImageSource.camera,
+        );
         if (video != null && mounted) {
           setState(() {
             _videoPath = video.path;
@@ -1083,7 +1077,9 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
         }
       },
       onGallery: () async {
-        final XFile? video = await _picker.pickVideo(source: ImageSource.gallery);
+        final XFile? video = await _picker.pickVideo(
+          source: ImageSource.gallery,
+        );
         if (video != null && mounted) {
           setState(() {
             _videoPath = video.path;

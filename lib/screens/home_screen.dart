@@ -23,7 +23,9 @@ class HomeScreen extends StatelessWidget {
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+          physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics(),
+          ),
           child: Column(
             children: [
               // 顶部轮播图
@@ -51,19 +53,13 @@ class HomeScreen extends StatelessWidget {
                     // 副标题
                     const Text(
                       '低成本、低风险、全水域，让水下打捞不再难',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.black87,
-                      ),
+                      style: TextStyle(fontSize: 14, color: Colors.black87),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 12),
                     const Text(
                       '深圳市第二高级中学创客团队',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.grey,
-                      ),
+                      style: TextStyle(fontSize: 12, color: Colors.grey),
                     ),
                     const SizedBox(height: 24),
                     // 立即预约按钮
@@ -94,21 +90,9 @@ class HomeScreen extends StatelessWidget {
                 child: const Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    _StatItem(
-                      value: '10+',
-                      label: '景区',
-                      subLabel: '服务覆盖',
-                    ),
-                    _StatItem(
-                      value: '15-30',
-                      label: '分钟完成',
-                      subLabel: '打捞效率',
-                    ),
-                    _StatItem(
-                      value: '0',
-                      label: '人员下水',
-                      subLabel: '安全保障',
-                    ),
+                    _StatItem(value: '10+', label: '景区', subLabel: '服务覆盖'),
+                    _StatItem(value: '15-30', label: '分钟完成', subLabel: '打捞效率'),
+                    _StatItem(value: '0', label: '人员下水', subLabel: '安全保障'),
                   ],
                 ),
               ),
@@ -191,7 +175,8 @@ class HomeScreen extends StatelessWidget {
           context,
           MaterialPageRoute(
             builder: (context) => WebViewScreen(
-              url: 'file:///android_asset/flutter_assets/${caseItem['htmlPath']}',
+              url:
+                  'file:///android_asset/flutter_assets/${caseItem['htmlPath']}',
               title: caseItem['title'] ?? '案例详情',
             ),
           ),
@@ -261,9 +246,7 @@ class HomeScreen extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.all(16),
       height: 200,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12),
         child: PageView.builder(
@@ -272,10 +255,7 @@ class HomeScreen extends StatelessWidget {
             return Stack(
               fit: StackFit.expand,
               children: [
-                Image.network(
-                  bannerImages[index],
-                  fit: BoxFit.cover,
-                ),
+                Image.network(bannerImages[index], fit: BoxFit.cover),
                 // 渐变遮罩
                 Container(
                   decoration: BoxDecoration(
@@ -348,18 +328,12 @@ class _StatItem extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 12,
-            color: Colors.black87,
-          ),
+          style: const TextStyle(fontSize: 12, color: Colors.black87),
         ),
         const SizedBox(height: 2),
         Text(
           subLabel,
-          style: const TextStyle(
-            fontSize: 11,
-            color: Colors.grey,
-          ),
+          style: const TextStyle(fontSize: 11, color: Colors.grey),
         ),
       ],
     );

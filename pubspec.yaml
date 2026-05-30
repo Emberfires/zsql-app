@@ -40,6 +40,9 @@ dependencies:
   url_launcher: ^6.3.0
   flutter_swiper_null_safety: ^1.0.2
   image_picker: ^1.1.2
+  amap_flutter_map: ^3.0.0
+  amap_flutter_location: ^3.0.0
+  amap_flutter_base: ^3.0.0
 
 dev_dependencies:
   flutter_test:

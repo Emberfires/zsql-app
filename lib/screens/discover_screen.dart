@@ -23,10 +23,7 @@ class DiscoverScreen extends StatelessWidget {
                   hintText: '搜索感兴趣的内容...',
                   leading: const Icon(Icons.search),
                   trailing: [
-                    IconButton(
-                      icon: const Icon(Icons.tune),
-                      onPressed: () {},
-                    ),
+                    IconButton(icon: const Icon(Icons.tune), onPressed: () {}),
                   ],
                 ),
               ),
@@ -37,8 +34,8 @@ class DiscoverScreen extends StatelessWidget {
                 child: Text(
                   '热门分类',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ),
@@ -47,7 +44,10 @@ class DiscoverScreen extends StatelessWidget {
                 height: 100,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
                   itemCount: 8,
                   itemBuilder: (context, index) {
                     final colors = [
@@ -76,11 +76,10 @@ class DiscoverScreen extends StatelessWidget {
                         children: [
                           CircleAvatar(
                             radius: 28,
-                            backgroundColor: colors[index].withAlpha((255 * 0.2).round()),
-                            child: Icon(
-                              Icons.category,
-                              color: colors[index],
+                            backgroundColor: colors[index].withAlpha(
+                              (255 * 0.2).round(),
                             ),
+                            child: Icon(Icons.category, color: colors[index]),
                           ),
                           const SizedBox(height: 4),
                           Text(labels[index]),
@@ -97,8 +96,8 @@ class DiscoverScreen extends StatelessWidget {
                 child: Text(
                   '热门推荐',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ),
@@ -143,11 +142,7 @@ class DiscoverScreen extends StatelessWidget {
                 ),
               ),
               child: Center(
-                child: Icon(
-                  Icons.image,
-                  size: 48,
-                  color: Colors.grey[500],
-                ),
+                child: Icon(Icons.image, size: 48, color: Colors.grey[500]),
               ),
             ),
           ),
@@ -170,10 +165,7 @@ class DiscoverScreen extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     '精彩内容描述...',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey[600],
-                    ),
+                    style: TextStyle(fontSize: 12, color: Colors.grey[600]),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
